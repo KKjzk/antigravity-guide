@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>谷歌反重力（Google Antigravity）零基础保姆级实操手册</title>
+<style>
+  :root {
+    --bg: #f5f7fa;
+    --card: #ffffff;
+    --text: #18181b;
+    --muted: #52525b;
+    --border: #e4e4e7;
+    --ink: #0f172a;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --green: #059669;
+    --green-soft: #ecfdf5;
+    --amber: #b45309;
+    --amber-soft: #fffbeb;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --purple: #7c3aed;
+    --purple-soft: #f5f3ff;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.72;
+  }
+  .layout {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 28px 20px 80px;
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+  .toc {
+    position: sticky;
+    top: 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+  }
+  .toc-title { font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; margin: 0 0 10px; }
+  .toc a {
+    display: block;
+    text-decoration: none;
+    color: #3f3f46;
+    font-size: 13.5px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    margin-bottom: 2px;
+    transition: background .15s, color .15s;
+  }
+  .toc a:hover { background: var(--blue-soft); color: var(--blue); }
+  .main { min-width: 0; }
+
+  .hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #1d4ed8 100%);
+    color: #fff;
+    border-radius: 20px;
+    padding: 36px 40px;
+    margin-bottom: 24px;
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16);
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.22);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    margin-bottom: 14px;
+  }
+  .hero h1 { margin: 0 0 10px; font-size: 30px; line-height: 1.25; }
+  .hero p { margin: 0 0 22px; color: rgba(255,255,255,0.85); font-size: 14.5px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .stat {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .stat .num { font-size: 22px; font-weight: 700; line-height: 1.2; }
+  .stat .lbl { font-size: 12px; color: rgba(255,255,255,0.75); margin-top: 3px; }
+
+  .section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 26px 30px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+  }
+  .section-title {
+    margin: 0 0 16px;
+    font-size: 20px;
+    font-weight: 700;
+    border-left: 4px solid var(--ink);
+    padding-left: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .section-sub { font-size: 14px; color: var(--muted); margin: -8px 0 16px; }
+  h3 { font-size: 16px; margin: 18px 0 8px; color: var(--ink); }
+  p, li { font-size: 14.5px; color: #27272a; }
+  ul, ol { padding-left: 20px; margin: 8px 0; }
+  li { margin-bottom: 6px; }
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .step-list { list-style: none; padding: 0; margin: 10px 0; }
+  .step-item {
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #fcfcfd;
+    margin-bottom: 10px;
+  }
+  .step-num {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .step-body strong { color: var(--ink); }
+
+  .prompt-box {
+    background: #0f172a;
+    color: #e2e8f0;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin: 10px 0 14px;
+    position: relative;
+    font-size: 13.5px;
+    line-height: 1.65;
+  }
+  .prompt-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 12px;
+    color: #94a3b8;
+  }
+  .copy-btn {
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 6px;
+    padding: 3px 10px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .copy-btn:hover { background: rgba(255,255,255,0.22); }
+  .prompt-text { white-space: pre-wrap; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .card-mini {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    background: #fcfcfd;
+  }
+  .card-mini h4 { margin: 0 0 8px; font-size: 15px; color: var(--ink); }
+  .card-mini p, .card-mini li { font-size: 13.8px; color: var(--muted); }
+
+  .alert { border-radius: 12px; padding: 13px 16px; font-size: 14px; margin: 12px 0; }
+  .alert-blue { background: var(--blue-soft); border-left: 4px solid var(--blue); color: #1e3a8a; }
+  .alert-amber { background: var(--amber-soft); border-left: 4px solid var(--amber); color: #78350f; }
+  .alert-red { background: var(--red-soft); border-left: 4px solid var(--red); color: #7f1d1d; }
+  .alert-green { background: var(--green-soft); border-left: 4px solid var(--green); color: #064e3b; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 10px 0; }
+  th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+  th { background: #f4f4f5; font-weight: 600; color: var(--text); }
+  tr:nth-child(even) td { background: #fafafa; }
+
+  .tag { display: inline-block; font-size: 11.5px; font-weight: 600; padding: 2px 7px; border-radius: 5px; margin-right: 4px; }
+  .tag-blue { background: var(--blue-soft); color: var(--blue); }
+  .tag-green { background: var(--green-soft); color: var(--green); }
+  .tag-amber { background: var(--amber-soft); color: var(--amber); }
+  .tag-red { background: var(--red-soft); color: var(--red); }
+  .tag-purple { background: var(--purple-soft); color: var(--purple); }
+
+  code {
+    background: #f1f5f9;
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12.8px;
+    color: #0f172a;
+  }
+  .flow-box { background: #fafafa; border: 1px solid var(--border); border-radius: 14px; padding: 16px; overflow-x: auto; margin-bottom: 12px; }
+
+  @media (max-width: 960px) {
+    .layout { grid-template-columns: 1fr; }
+    .toc { position: static; }
+    .stats, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="toc">
+    <div class="toc-title">保姆级目录</div>
+    <a href="#s1">1. 前置准备（网络与入口）</a>
+    <a href="#s2">2. 注册账号 &amp; 地区三方对齐</a>
+    <a href="#s3">3. 下载安装 &amp; 先免费测通</a>
+    <a href="#s4">4. 7 大登录/验证报错速查</a>
+    <a href="#s5">5. 怎么买最省（含免外币卡）</a>
+    <a href="#s6">6. 必调设置 &amp; 汉化（附复制指令）</a>
+    <a href="#s7">7. 省额度、必装插件与 6 大命令</a>
+  </aside>
+
+  <main class="main">
+    <div class="hero">
+      <div class="badge">OpenCLI + Antigravity 实测生成 · 小白照抄可跑通 · 2026-12-11</div>
+      <h1>谷歌反重力（Google Antigravity）零基础保姆级实操手册</h1>
+      <p>不用自己翻十几个 30 分钟教程视频。本手册由 OpenCLI 自动横扫 YouTube 与 B 站 32 条搜索结果，按 4 条标准挑出 8 个互补爆款视频，扒完 7.4 万+ 字完整字幕和评论区，交叉核实网址、纠偏过时说法，每一步都给到具体网址、按钮和可直接复制的指令。</p>
+      <div class="stats">
+        <div class="stat"><div class="num">32 → 8 个</div><div class="lbl">四路搜索筛选互补爆款</div></div>
+        <div class="stat"><div class="num">53 万+</div><div class="lbl">累计播放 · 总时长超 2 小时</div></div>
+        <div class="stat"><div class="num">7.4 万+ 字</div><div class="lbl">完整字幕 + 高赞评论区</div></div>
+        <div class="stat"><div class="num">3 处纠偏</div><div class="lbl">跨视频交叉验真防踩旧坑</div></div>
+      </div>
+    </div>
+
+    <!-- 第1步 -->
+    <section class="section" id="s1">
+      <h2 class="section-title">第 1 步｜先做 2 分钟前置准备（别下错软件、别漏开 TUN）</h2>
+      <div class="flow-box">
+        <svg viewBox="0 0 980 126" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/></marker></defs>
+          <rect x="8" y="16" width="170" height="92" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+          <text x="93" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">① 开干净节点 + TUN</text>
+          <text x="93" y="66" text-anchor="middle" font-size="11.5" fill="#334155">美/日/新节点</text>
+          <text x="93" y="86" text-anchor="middle" font-size="11.5" fill="#334155">接管桌面端流量</text>
+          <line x1="178" y1="62" x2="205" y2="62" stroke="#64748b" stroke-width="2" marker-end="url(#a)"/>
+
+          <rect x="208" y="16" width="170" height="92" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+          <text x="293" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#047857">② 账号三方对齐</text>
+          <text x="293" y="66" text-anchor="middle" font-size="11.5" fill="#334155">满 18 岁工作号</text>
+          <text x="293" y="86" text-anchor="middle" font-size="11.5" fill="#334155">IP + 归属 + 付款地</text>
+          <line x1="378" y1="62" x2="405" y2="62" stroke="#64748b" stroke-width="2" marker-end="url(#a)"/>
+
+          <rect x="408" y="16" width="170" height="92" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+          <text x="493" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#b45309">③ 先免费装好登通</text>
+          <text x="493" y="66" text-anchor="middle" font-size="11.5" fill="#334155">发句“你好”有回复</text>
+          <text x="493" y="86" text-anchor="middle" font-size="11.5" fill="#334155">确认不报错再付钱</text>
+          <line x1="578" y1="62" x2="605" y2="62" stroke="#64748b" stroke-width="2" marker-end="url(#a)"/>
+
+          <rect x="608" y="16" width="170" height="92" rx="10" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.5"/>
+          <text x="693" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#6d28d9">④ 开通 Pro 会员</text>
+          <text x="693" y="66" text-anchor="middle" font-size="11.5" fill="#334155">港澳 40 HKD 免外币卡</text>
+          <text x="693" y="86" text-anchor="middle" font-size="11.5" fill="#334155">或常规外币卡 $20</text>
+          <line x1="778" y1="62" x2="805" y2="62" stroke="#64748b" stroke-width="2" marker-end="url(#a)"/>
+
+          <rect x="808" y="16" width="164" height="92" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/>
+          <text x="890" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#b91c1c">⑤ 设置汉化 &amp; 省额</text>
+          <text x="890" y="66" text-anchor="middle" font-size="11.5" fill="#334155">开圆环 + 配安全规则</text>
+          <text x="890" y="86" text-anchor="middle" font-size="11.5" fill="#334155">调低档位 + 装插件</text>
+        </svg>
+      </div>
+      <ul>
+        <li><strong>分清 3 个谷歌入口（额度彼此独立）</strong>：Gemini 网页版只能聊天；<strong>Antigravity（反重力）</strong>是电脑上的本地智能体，能直接建文件夹、改文件、控浏览器；Google AI Studio 用来领每月免费 API 赠金。</li>
+        <li><strong>必做网络设置</strong>：选稳定干净的 <strong>美国 / 日本 / 新加坡</strong> 节点，并在代理软件里打开 <strong>TUN（虚拟网卡）模式</strong>——不开 TUN，桌面软件流量走不出去，登录必转圈。</li>
+      </ul>
+    </section>
+
+    <!-- 第2步 -->
+    <section class="section" id="s2">
+      <h2 class="section-title">第 2 步｜注册谷歌账号 &amp; 搞定「地区三方一致」</h2>
+      <div class="alert alert-amber">
+        <strong>忠告：</strong>不要拿绑了重要邮箱和大量会员的<strong>主力号</strong>折腾！单独起一个干净的工作号，且<strong>注册出生日期一定要满 18 岁</strong>，避免后面卡死在年龄验证。
+      </div>
+      <div class="grid-2">
+        <div class="card-mini">
+          <h4>情况 A：没账号，现注册一个</h4>
+          <ol>
+            <li>连好目标地区（美/日/新）稳定节点，打开 Chrome 进入谷歌注册页 → <strong>创建账号 → 个人用途</strong>。</li>
+            <li>姓名/密码正常填，<strong>生日务必填满 18 岁以上</strong>。</li>
+            <li>手机号验证选 <strong>中国（+86）</strong> 填自己手机号收验证码即可（若报无法验证，说明该号已注册过，换一个手机号）。</li>
+          </ol>
+        </div>
+        <div class="card-mini">
+          <h4>情况 B：有老号，但报地区不支持</h4>
+          <ol>
+            <li><strong>查归属地：</strong>打开 <a href="https://policies.google.com/terms" target="_blank">policies.google.com/terms</a> 看国家/地区版本。</li>
+            <li><strong>提交改区（一年仅 1 次）：</strong>打开 <a href="https://policies.google.com/country-association-form" target="_blank">country-association-form</a>，理由<strong>千万别选“常用 VPN”</strong>（必拒），选“在过去一年搬到了这里”；电脑被拒可换手机改英文/目标地区提交。</li>
+            <li><strong>同步清旧钱包：</strong>打开 <a href="https://pay.google.com/" target="_blank">pay.google.com</a> → 设置 → 新建目标区付款资料（美区选免税州）→ 切回中国区资料拉到底点<strong>关闭付款资料</strong>。</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第3步 -->
+    <section class="section" id="s3">
+      <h2 class="section-title">第 3 步｜下载安装与首次登录（先免费测通再买会员！）</h2>
+      <ul class="step-list">
+        <li class="step-item"><div class="step-num">1</div><div class="step-body"><strong>去唯一官网下载安装包：</strong>打开 <a href="https://antigravity.google/download" target="_blank">antigravity.google/download</a>，下载对应 Mac（Apple 芯片/Intel）或 Windows 版本安装（Windows 建议改到非 C 盘）。</div></li>
+        <li class="step-item"><div class="step-num">2</div><div class="step-body"><strong>检查代理与浏览器：</strong>确认代理软件已开 <strong>TUN 模式</strong>，电脑默认浏览器设为 <strong>Chrome</strong> 或 <strong>Edge</strong>。</div></li>
+        <li class="step-item"><div class="step-num">3</div><div class="step-body"><strong>点击 Sign in 授权登录：</strong>客户端自动弹 Chrome 登录谷歌账号 → 点授权跳回 Antigravity → 发一句“你好”收到回复，说明环境 100% 跑通！<strong>跑通了再进入第 5 步买会员。</strong></div></li>
+      </ul>
+    </section>
+
+    <!-- 第4步 -->
+    <section class="section" id="s4">
+      <h2 class="section-title">第 4 步｜登录/验证卡住了？7 大高频报错照着修</h2>
+      <table>
+        <thead>
+          <tr><th style="width:22%">你看到的报错现象</th><th style="width:22%">真正原因</th><th>小白照着做的精确解法</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>① 扫码发不出验证短信</strong></td>
+            <td>美区节点给的是美国本地号，+86 发不过去</td>
+            <td><span class="tag tag-green">7赞亲测</span> 临时把节点切到 <strong>香港</strong> 再点登录扫码，接收号立变国内可发号码，过完切回原节点；<br><span class="tag tag-blue">21赞热评</span> 短信怎么发都不过，直接点其他方式选 <strong>人脸自拍验证</strong>，一次过。</td>
+          </tr>
+          <tr>
+            <td><strong>② 浏览器成功，客户端一直转圈</strong></td>
+            <td>代理没接管桌面端流量</td>
+            <td>打开代理软件的 <strong>TUN（虚拟网卡）模式</strong>，把默认浏览器改成 Chrome/Edge，完全退出重启反重力。</td>
+          </tr>
+          <tr>
+            <td><strong>③ 账号不符合资格 / 地区不支持</strong></td>
+            <td>IP、账号归属、付款地三方不一致</td>
+            <td>按第 2 步核对三方地区完全对齐（服务条款页 + 付款中心 + 节点），退出重登。</td>
+          </tr>
+          <tr>
+            <td><strong>④ 无限循环验证 / Pro 莫名掉了</strong></td>
+            <td>未通过 18 岁年龄验证</td>
+            <td>打开 <a href="https://myaccount.google.com/age-verification" target="_blank">myaccount.google.com/age-verification</a>，手机扫码自拍或传证件，几分钟过审后重登。</td>
+          </tr>
+          <tr>
+            <td><strong>⑤ 报错带 EOF / context deadline</strong></td>
+            <td>代理没穿透 / 节点太慢 / 凭证过期</td>
+            <td>见 <code>EOF</code> 查 TUN 或开全局重启；见 <code>context deadline</code> 换低延迟节点；提示凭证过期点切换账号重新授权。</td>
+          </tr>
+          <tr>
+            <td><strong>⑥ 无法核实身份 / 要陌生安全码</strong></td>
+            <td>共享机场 IP 太脏触发风控</td>
+            <td>换纯净节点，先别反复点登录；在 Chrome 挂着新节点刷两天 YouTube 养熟设备，次日风控多会自动解除。</td>
+          </tr>
+          <tr>
+            <td><strong>⑦ 模型全灰 / 提示无有效许可</strong></td>
+            <td>免费号无额或受限的促销试用 Pro</td>
+            <td>若旧号领过受限 1 年免费试用 Pro，去 Google 账号“数据和隐私 → Google 信息中心”删掉旧 Google One 后再重订。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 第5步 -->
+    <section class="section" id="s5">
+      <h2 class="section-title">第 5 步｜怎么买 Pro 最省心？（含免外币卡 4 步开通法）</h2>
+      <p class="section-sub">结论：免费版可先尝鲜；<strong>别买 Google AI Plus</strong>（在反重力里和免费同级）；主力直接上 <strong>Google AI Pro</strong>（已解锁 Neon + Carbon + 少量 Claude 独立额度）。</p>
+      <div class="grid-2">
+        <div class="card-mini">
+          <h4><span class="tag tag-green">无外币卡首选</span> 港澳 40 港币/月（前 3 月 ≈ 36 元）</h4>
+          <ol>
+            <li>查 <a href="https://policies.google.com/terms" target="_blank">账号归属地</a>：只要不是未开放区（美/日/新/港澳均行），<strong>无需改区</strong>。</li>
+            <li><strong>临时把网络节点切到香港或澳门</strong>（关键：出口在港澳才会弹 40 HKD 特惠价）。</li>
+            <li>打开 <a href="https://one.google.com/" target="_blank">one.google.com</a> 或客户端点升级，支付选 <strong>AlipayHK / Apple Pay / Google Pay</strong>（新注册 AlipayHK 搜 Google 专区还能领 60-30 港币券）。</li>
+            <li><strong>3 条防翻车口诀</strong>：① 只见 158 原价说明老号订过 Google One，换纯新个人号；② 开完顺手<strong>关掉自动续订</strong>（防第 4 月按 158 扣款）；③ 没刷新资格去 Google 安全性里删 Antigravity 旧授权重登秒生效。</li>
+          </ol>
+        </div>
+        <div class="card-mini">
+          <h4><span class="tag tag-blue">有外币卡</span> 美/日区正规卡订阅（$20/月）</h4>
+          <ol>
+            <li>准备国内银行正规 <strong>Visa / Mastercard 外币卡</strong>（招行/中行/工行手机银行均可低门槛申办）。</li>
+            <li>在手机银行打开 <strong>「线上跨境支付 / 境外无卡支付」</strong> 开关。</li>
+            <li>确认已完成第 2 步三方地区对齐，进 <a href="https://one.google.com/" target="_blank">one.google.com</a> 直接绑卡付款即可。</li>
+          </ol>
+          <div class="alert alert-green" style="margin-top:10px;">
+            <strong>买完别忘领隐藏福利：</strong>去 <a href="https://aistudio.google.com/" target="_blank">aistudio.google.com</a> 每月手动领 <strong>$10 官方 API 赠金</strong>（有效期 12 个月），外加 5TB 云盘、NotebookLM 高配额和 Flow 视频额度。
+          </div>
+        </div>
+      </div>
+      <div class="alert alert-red">
+        <strong>绝对红线：</strong>① 慎买几块钱的成品号/教育残血 Pro（易缺模型或被回收）；② 绝对不要把包月订阅接入第三方反代/号池（11 月起严查必封号）。
+      </div>
+    </section>
+
+    <!-- 第6步 -->
+    <section class="section" id="s6">
+      <h2 class="section-title">第 6 步｜装好后的 5 分钟初始化设置 &amp; 汉化（直接复制指令）</h2>
+
+      <h3>1. 调出「上下文剩余量 &amp; 额度进度圆环」（官方 v2.38+ 已原生内置）</h3>
+      <p>路径：左侧底部 <code>Settings（设置）</code> → <code>Appearance（外观）</code> → 展开 <code>Advanced Settings（高级设置）</code> → 在 <code>Chat Layout</code> 下打开 <strong><code>Context and quota indicator</code></strong>。回复一轮后，发送键旁出现圆环，点开直接看上下文占用与剩余额度。</p>
+
+      <h3>2. 界面汉化二选一（复制即用）</h3>
+      <ul>
+        <li><strong>稳妥版（推荐）</strong>：保留英文原版界面，只让 AI 全局说中文：</li>
+      </ul>
+      <div class="prompt-box">
+        <div class="prompt-head"><span>指令 ①｜设为全局中文交流（零风控）</span><button class="copy-btn" onclick="copyText(this)">一键复制</button></div>
+        <div class="prompt-text">请帮我设置一条全局规则：以后在所有项目和对话里，默认一律使用简体中文和我交流、写计划、写说明和代码注释。</div>
+      </div>
+      <ul>
+        <li><strong>全界面中文版（不修改原安装包）</strong>：社区高口碑开源插件 <a href="https://github.com/elviscjn-cjn/antigravity-context-viewer/releases" target="_blank">antigravity-context-viewer</a>（下载 <code>_plugin.zip</code> 解压到 <code>~/.gemini/config/plugins/</code> 在插件页启用）或 <a href="https://github.com/nkjDSLcvanv/antigravity-codex-theme" target="_blank">antigravity-codex-theme</a>（2,400+ 中文词条）。懒人可直接把下面这句发给反重力装：</li>
+      </ul>
+      <div class="prompt-box">
+        <div class="prompt-head"><span>指令 ②｜让反重力自己安装开源汉化插件</span><button class="copy-btn" onclick="copyText(this)">一键复制</button></div>
+        <div class="prompt-text">请帮我查看 GitHub 上的 elviscjn-cjn/antigravity-context-viewer 最新插件版（_plugin.zip），确认不修改原安装包后，按官方说明安装到 ~/.gemini/config/plugins/ 并告诉我怎么在插件页启用。</div>
+      </div>
+
+      <h3>3. 必调 5 个基础开关 &amp; 防删盘全局安全规则</h3>
+      <ul>
+        <li><strong>建项目文件夹</strong>：先在硬盘新建空文件夹 → 左侧 <code>Projects</code> 点 <code>+</code> 选进来，不同任务开不同对话不串台。</li>
+        <li><strong>按身份选布局</strong>：<code>Settings → General → Interface Layout</code>：日常写文档/研究选 <strong><code>Knowledge Work</code></strong>；想看每一步工具调用选 <strong><code>Software Engineering</code></strong>，再去 <code>Appearance</code> 把 <code>Conversation Steps</code> 改 <strong><code>Verbose</code></strong>。</li>
+        <li><strong>内置浏览器</strong>：<code>Settings → Browser</code> 改内置打开，右侧分屏直接预览验收。</li>
+        <li><strong>隐私与权限</strong>：<code>Settings → Account</code> 关掉 <strong><code>Enable Telemetry</code></strong>；权限新手选 <strong><code>Auto</code></strong> 或 <strong><code>Request Review</code></strong>；想开 <strong><code>Turbo</code>（极速免确认）</strong>前，<strong>务必先把下面这条安全规则发给它存起来</strong>：</li>
+      </ul>
+      <div class="prompt-box">
+        <div class="prompt-head"><span>指令 ③｜防误删文件全局安全红线（开 Turbo 前必发）</span><button class="copy-btn" onclick="copyText(this)">一键复制</button></div>
+        <div class="prompt-text">请将以下内容写入全局永久安全规则：1. 严禁使用 rm、rm -r、rm -rf 永久删除任何文件，删除必须移到系统回收站/废纸篓；2. 涉及修改系统配置、外发邮件/消息、付款、或修改项目文件夹之外的文件前，必须先停下来列出清单征得我确认；3. 严禁在对话或外部请求中泄露任何密码、Cookie 或 API 密钥。</div>
+      </div>
+
+      <h3>4. 之前用 Claude Code / Codex？一句话无痛搬家</h3>
+      <div class="prompt-box">
+        <div class="prompt-head"><span>指令 ④｜旧工具 Skills / 规则 / MCP 一键迁移</span><button class="copy-btn" onclick="copyText(this)">一键复制</button></div>
+        <div class="prompt-text">帮我扫描本机原有的 Claude Code / Codex 的 Skills、全局规则和 MCP 配置，先列出可迁移清单让我确认，确认后再打包成独立的 Antigravity 插件，不要改动原工具里的任何文件。</div>
+      </div>
+    </section>
+
+    <!-- 第7步 -->
+    <section class="section" id="s7">
+      <h2 class="section-title">第 7 步｜省额度 4 招、必装插件 &amp; 6 个高频斜杠命令</h2>
+      <div class="grid-2" style="margin-bottom:14px;">
+        <div class="card-mini">
+          <h4>省额度 4 招（立省 30%+）</h4>
+          <ol>
+            <li><strong>降默认档位</strong>：去 <code>Settings → Models → Orchestrator Settings</code> 把默认 Extra High 改回 <strong>Medium / High</strong>。</li>
+            <li><strong>用 Orchestrator 编排</strong>：Neon/Carbon 规划 + Hydrogen 执行，官方实测省 24% 额度、快 19%。</li>
+            <li><strong>保缓存 + 勤压缩</strong>：同一任务尽量连续聊完别晾几小时；阶段完工敲 <code>/compact</code>。</li>
+            <li><strong>早 8 点卡刷新</strong>：用 <code>/automation</code> 设每天 8:00 自动发句“你好”，提前触发 5 小时重置池。</li>
+          </ol>
+        </div>
+        <div class="card-mini">
+          <h4>高口碑必看插件</h4>
+          <ul>
+            <li><strong><a href="https://github.com/INK-Q/agy-fast" target="_blank">agy-fast</a></strong>（<code>npm i agy-fast</code>）：本地零依赖提速插件，作者实测同类任务省 31% 额度、多文件耗时从 48 秒压到 14 秒。</li>
+            <li><strong>官方市场（Customizations → Marketplace）</strong>：<code>Chrome DevTools</code>、<code>Keenable</code>（免 Key 抓干净网页全文）、<code>Google Workspace</code>、<code>Google Flow</code>。</li>
+          </ul>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr><th style="width:15%">斜杠命令</th><th style="width:45%">小白照抄示例</th><th>帮你解决什么问题</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>/grill-me</code></td><td><code>/grill-me 我想做个本地记账网页，帮我问清楚细节</code></td><td>懒得写长提示词！AI 反向出带推荐项的选择题，点完需求直接对齐</td></tr>
+          <tr><td><code>/plan</code></td><td><code>/plan 给这个页面加个深色模式开关</code></td><td>先出方案并强制停下来，你点 Proceed 才动文件，防返工</td></tr>
+          <tr><td><code>/btw</code></td><td><code>/btw 刚才那个配置文件存在哪来着？</code></td><td>侧边开只读小窗顺嘴查细节，不打断、不污染主对话</td></tr>
+          <tr><td><code>/compact</code></td><td><code>/compact 保留当前设计结论，开始下一步</code></td><td>长对话快满时把历史压成检查点，腾出大把空间</td></tr>
+          <tr><td><code>/goal</code></td><td><code>/goal 跑完这批整理并自检无遗漏才停</code></td><td>睡前/出门跑长任务（记得去 Application 开 <code>Prevent sleep</code>）</td></tr>
+          <tr><td><code>/learn</code></td><td><code>/learn 记住以后导出表格一律保留两位小数</code></td><td>纠正 AI 习惯后发一句，自动写成规则提案永久生效</td></tr>
+        </tbody>
+      </table>
+      <div class="alert alert-blue">
+        <strong>做坏了怎么救？</strong>别在跑偏的记录里跟 AI 反复吵！悬停在出错前你发的消息上点返回箭头 <strong><code>Undo to this point</code></strong>（勾选 <code>Revert file changes</code> 可连改坏的文件一起还原），一秒回到干净节点重来。
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+function copyText(btn) {
+  const txt = btn.closest('.prompt-box').querySelector('.prompt-text').innerText;
+  navigator.clipboard.writeText(txt).then(() => {
+    const old = btn.innerText;
+    btn.innerText = '已复制 ✓';
+    setTimeout(() => btn.innerText = old, 1600);
+  });
+}
+</script>
+</body>
+</html>
